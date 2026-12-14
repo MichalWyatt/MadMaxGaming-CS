@@ -49,8 +49,8 @@ namespace DowningM_FinalProject
             //ProgOps.Totals(dgvCart, lblSubtotal, lblTaxAmount, lblNetTotal);
             //create an object of the Report
             CrystalReports.crptCheckOut checkout = new CrystalReports.crptCheckOut();
-            //set database logon for report
-            checkout.SetDatabaseLogon("REMOVED", "REMOVED");
+            //set database logon for report: local SQL Server, Windows authentication (no user name or password)
+            checkout.SetDatabaseLogon("", "", ProgOps.LOCAL_SERVER, ProgOps.LOCAL_DATABASE, true);
             //creat an object of the frmViewer to use crvViewer
             frmViewer viewer = new frmViewer();
             //set to null to clear crvViewer

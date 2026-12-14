@@ -11,8 +11,12 @@ namespace DowningM_FinalProject
 {
     class ProgOps
     {
-        //connection string to books database
-        private const string CONNECT_STRING = @"Server=REMOVED;Database=MadMaxGaming_MD_2353SU21;User Id=REMOVED;password=REMOVED";
+        //local SQL Server LocalDB instance (Windows authentication, no user name or password in the code)
+        //change LOCAL_SERVER if your instance has a different name, e.g. .\SQLEXPRESS
+        internal const string LOCAL_SERVER = @"(localdb)\MSSQLLocalDB";
+        internal const string LOCAL_DATABASE = "MadMaxGaming";
+        //connection string to the MadMaxGaming database
+        private const string CONNECT_STRING = @"Data Source=" + LOCAL_SERVER + ";Initial Catalog=" + LOCAL_DATABASE + ";Integrated Security=True;TrustServerCertificate=True";
         //build a connection to database
         private static SqlConnection _cntProductsDatabase = new SqlConnection(CONNECT_STRING);
         //add the command object
